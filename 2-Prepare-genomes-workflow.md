@@ -21,6 +21,6 @@ wget https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/000/001/405/GCF_000001405.39_G
 
 The PRG input file defines the names of the reference genomes, their location and their destination file in three different columns separated by spaces. One single PRG job can create multiple sets of reference genomes. Not that columns must be space-separated.
 
-- Column 1: name of the genome (this can be customised but should be different for each genome). This is the information that will be then used by the genomic workflow to split the reads mapped to different genomes.
-- Column 2: absolute path to the genome file.
-- Column 3: final destination file name of combined genomes. It is possible to create two sets of reference genomes at the same time by using different names in column 3.
+- **Column 1**: name of the genome (this can be customised but should be different for each genome). This is the information that will be then used by the genomic workflow to split the reads mapped to different genomes.
+- **Column 2**: absolute path to the genome file.
+- **Column 3**: final destination file name of combined genomes. It is possible to create two sets of reference genomes at the same time by using different names in column 3.
