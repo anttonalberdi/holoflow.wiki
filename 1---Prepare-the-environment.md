@@ -23,5 +23,7 @@ Create the working project directory
 
 Declare the project paths for HoloFlow and the project directory. We advise against installing holoflow inside the working directory.
 
-`workdir=/home/projects/ku-cbd/people/antalb/lara_rjf`
-`holodir=/home/projects/ku-cbd/people/antalb/holoflow`
+````
+workdir=/home/projects/ku-cbd/people/antalb/lara_rjf
+holodir=/home/projects/ku-cbd/people/antalb/holoflow
+````
