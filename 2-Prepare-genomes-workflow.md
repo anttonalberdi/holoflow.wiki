@@ -1,1 +1,18 @@
-S
+The first step is to prepare the reference genomes for pre-processing of the data using the HoloFlow preparegenomes (PRG) workflow. This workflow merges and indexes the reference genomes to be used in HoloFlow. In this examples we will combine the human and chicken genomes for splitting the raw reads between human, chicken and the metagenomic fraction.
+
+##2.1- Download reference genomes
+
+You can find reference genomes in https://www.ncbi.nlm.nih.gov/genome
+
+Before downloading any genome go to the genomes directory
+
+`cd ${workdir}/genomes`
+
+Use wget to retrieve genome sequences and store them in the genomes directory.
+
+````
+#Chicken genome
+wget https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/000/002/315/GCF_000002315.6_GRCg6a/GCF_000002315.6_GRCg6a_genomic.fna.gz
+#Human genome
+wget https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/000/001/405/GCF_000001405.39_GRCh38.p13/GCF_000001405.39_GRCh38.p13_genomic.fna.gz
+````
