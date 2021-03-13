@@ -3,8 +3,13 @@ The first step is to prepare the C2 environment to smoothly run your samples thr
 ## Install of update HoloFlow
 
 #Go to the directory where the holoflow folder is located
+
 `cd /home/projects/ku-cbd/people/antalb`
+
 #Remove standing folder
+
 `rm -rf holoflow`
+
 #Clone the github repository
+
 `git clone -b nurher --single-branch https://github.com/anttonalberdi/holoflow.git`
