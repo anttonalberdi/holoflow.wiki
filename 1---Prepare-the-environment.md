@@ -37,9 +37,9 @@ Go to the working directory.
 `cd ${workdir}`
 
 We suggest creating the following directories:
-- `input` for storing input and config files
-- `jobs` to store job launchin shell files
-- `genomes` for storing reference genomes
+- `input` for storing input and config files.
+- `jobs` to store job launching shell files.
+- `genomes` for storing reference genomes.
 - `rawdata` to store raw data files. 
 
 However, the information stored in these folder can be also stored elsewhere. Bear in mind though that if you are using a different path, you will need to change all the downstream commands yourself.
@@ -50,3 +50,5 @@ mkdir ${workdir}/jobs
 mkdir ${workdir}/genomes
 mkdir ${workdir}/rawdata
 ````
+
+Now you are ready to start HoloFlowing!
