@@ -29,7 +29,7 @@ The document can be created and edited with the text editor nano.
 
 `nano ${workdir}/input/PRG.txt`
 
-Prepare the contents in a simple text editor (Atom, Brackets, Textedit...) and paste it in the console.
+Prepare the contents in a simple text editor (Atom, Brackets, Textedit...) and paste it in the console. e.g.:
 ````
 GRCg6a /home/projects/ku-cbd/people/antalb/lara_rjf/genomes/GCF_000002315.6_GRCg6a_genomic.fna.gz GgalHsap
 GRCh38 /home/projects/ku-cbd/people/antalb/lara_rjf/genomes/GCF_000001405.39_GRCh38.p13_genomic.fna.gz GgalHsap
@@ -39,3 +39,17 @@ Type "Ctrl+X", then "Y" and finally "enter" to save the file.
 Check the input file has been properly saved and review its contents.
 
 `cat ${workdir}/input/PRG.txt`
+
+## 2.3- Prepare PRG job file (jobs/PRG.txt)
+
+The document can be created and edited again with the text editor nano.
+
+`nano ${workdir}/jobs/PRG.sh`
+
+Prepare the contents in a simple text editor (Atom, Brackets, Textedit...) and paste it in the console.
+
+`python ${holodir}/preparegenomes.py -f ${workdir}/input/PRG.txt -d ${workdir} -t 40`
+
+#Check the job file has been properly saved and review its contents
+
+`cat ${workdir}/jobs/PRG.sh`
