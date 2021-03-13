@@ -27,3 +27,5 @@ Declare the project paths for HoloFlow and the project directory. We advise agai
 workdir=/home/projects/ku-cbd/people/antalb/lara_rjf
 holodir=/home/projects/ku-cbd/people/antalb/holoflow
 ````
+From now on, any time you type `${workdir}` it will mean `/home/projects/ku-cbd/people/antalb/lara_rjf`
+From now on, any time you type `${holodir}` it will mean `/home/projects/ku-cbd/people/antalb/holoflow`
