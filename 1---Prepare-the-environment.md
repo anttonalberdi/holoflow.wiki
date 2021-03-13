@@ -6,10 +6,10 @@ The first step is to prepare the C2 environment to smoothly run your samples thr
 
 `cd /home/projects/ku-cbd/people/antalb`
 
-#Remove standing folder
+#Remove standing folder if exists
 
 `rm -rf holoflow`
 
-#Clone the github repository
+#Clone the latest version from the github repository
 
 `git clone -b nurher --single-branch https://github.com/anttonalberdi/holoflow.git`
