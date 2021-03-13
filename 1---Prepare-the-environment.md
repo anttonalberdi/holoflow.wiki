@@ -1,6 +1,6 @@
 The first step is to prepare the C2 environment to smoothly run your samples through HoloFlow.
 
-## Install of update HoloFlow
+## 1.1- Install of update HoloFlow
 
 Go to the directory where the holoflow folder is located. e.g.:
 
@@ -14,14 +14,14 @@ Clone the latest version from the github repository
 
 `git clone -b nurher --single-branch https://github.com/anttonalberdi/holoflow.git`
 
-## Prepare the working directory and declare paths
-The next step is to create a working directory
+## 1.2- Prepare the working directory and declare paths
 
-Create the working project directory
+### 1.2.1 - Create the working project directory
 
 `mkdir /home/projects/ku-cbd/people/antalb/lara_rjf`
 
-Declare the project paths for HoloFlow and the project directory. We advise against installing holoflow inside the working directory.
+### 1.2.2 - Declare the project paths for HoloFlow and the project directory. 
+We advise against installing holoflow inside the working directory.
 
 ````sh
 workdir=/home/projects/ku-cbd/people/antalb/lara_rjf
