@@ -2,7 +2,7 @@ The first step is to prepare the C2 environment to smoothly run your samples thr
 
 ## Install of update HoloFlow
 
-#Go to the directory where the holoflow folder is located
+#Go to the directory where the holoflow folder is located. e.g.:
 
 `cd /home/projects/ku-cbd/people/antalb`
 
