@@ -50,6 +50,27 @@ Prepare the contents in a simple text editor (Atom, Brackets, Textedit...) and p
 
 `python ${holodir}/preparegenomes.py -f ${workdir}/input/PRG.txt -d ${workdir} -t 40`
 
-#Check the job file has been properly saved and review its contents
+Check the job file has been properly saved and review its contents
 
 `cat ${workdir}/jobs/PRG.sh`
+
+## 2.4- Launch the PRG job using qsub
+
+Genome merging and indexing will take a few hours to be completed. Genomes will be stored in the folder PRG inside your working directory. Error and output contents will be redirected to ${workdir}/jobs/PRG.err and ${workdir}/jobs/PRG.out files. You should not start the preprocessing workflow before finishing the PRG workflow! Note you need to load anaconda before submitting the job.
+
+`````
+module load tools anaconda3/4.4.0
+qsub -V -A ku-cbd -W group_list=ku-cbd -v "workdir=${workdir},holodir=${holodir}" -d `pwd` -e ${workdir}/jobs/PRG.err -o ${workdir}/jobs/PRG.out -l nodes=1:ppn=40,mem=180gb,walltime=2:00:00:00 -N PRG ${workdir}/jobs/PRG.sh
+`````
+
+To check the job status use `qstat`. If the job is running, column S will show "R". When the job is completed, column S will show "C".
+
+## 2.5- Check reference genomes and remove original files
+
+Check the contents of the directory PRG to verify the reference genomes are ready.
+
+`ls -lah ${workdir}/PRG`
+
+Once validated reference genomes are ready, remove the original genome files.
+
+`rm -rf ${workdir}/genomes`
