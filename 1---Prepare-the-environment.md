@@ -32,21 +32,21 @@ From now on, any time you type `${holodir}` it will mean `/home/projects/ku-cbd/
 
 ### 1.2.3 - Create folders to organise files generated during the analysis
 
-Go to the working directory
+Go to the working directory.
+
 `cd ${workdir}`
 
-You can store your input files in a folder inside the working directory, e.g. in a folder called `input`, or elsewhere. Bear in mind though that if you are using a different path, you will need to change all the downstream commands yourself.
+We suggest creating the following directories:
+- `input` for storing input and config files
+- `jobs` to store job launchin shell files
+- `genomes` for storing reference genomes
+- `rawdata` to store raw data files. 
 
-`mkdir ${workdir}/input`
+However, the information stored in these folder can be also stored elsewhere. Bear in mind though that if you are using a different path, you will need to change all the downstream commands yourself.
 
-You can store your job files in a folder inside the working directory, e.g. in a folder called `jobs`, or elsewhere. Bear in mind though that if you are using a different path, you will need to change all the downstream commands yourself.
-
-`mkdir ${workdir}/jobs`
-
-You can store your reference genomes in a folder inside the working directory, e.g. in a folder called `genomes`, or elsewhere. Bear in mind though that if you are using a different path, you will need to change all the downstream commands yourself.
-
-`mkdir ${workdir}/genomes`
-
-You can store your raw data in a folder inside the working directory, e.g. in a folder called `rawdata`, or elsewhere. Bear in mind though that if you are using a different path, you will need to change all the downstream commands yourself.
-
-`mkdir ${workdir}/rawdata`
+````
+mkdir ${workdir}/input
+mkdir ${workdir}/jobs
+mkdir ${workdir}/genomes
+mkdir ${workdir}/rawdata
+````
