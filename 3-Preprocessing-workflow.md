@@ -18,7 +18,15 @@ holodir=/home/projects/ku-cbd/people/antalb/holoflow
 cd ${workdir}
 ````
 
-## 3.1.1- Prepare batches
+## 3.2- Get the data from ERDA
+
+Raw data should be stored in ERDA until processing it with HoloFlow to avoid storing large amounts of data in Computerome 2. Storage in C2 is **VERY EXPENSIVE!!**. We advice to transfer the data from ERDA to the **rawdata** directory.
+
+`cd ${workdir}/rawdata`
+
+Then, use `sftp` to connect to ERDA and the command `get` to transfer the files to the **rawdata** directory.
+
+## 3.3- Prepare batches
 
 If the data to be processed exceeds 100GB approx (e.g. one BGI lane, 1/10 of a Illumina Novaseq S4), it is desirable to run the HoloFlow PPR workflow in multiple batches to avoid memory issues. The thin nodes of C2 have a maximum memory capacity of 190GB. The qsub job submission scripts in this tutorial request 180GB of memory. Any job that requires more than that amount of memory will be automatically killed. To prepare the batches we can declare a new variable called **batch**.
 
@@ -26,7 +34,7 @@ If the data to be processed exceeds 100GB approx (e.g. one BGI lane, 1/10 of a I
 
 Then, for each of the batches, you can declare a different name, e.g. batch2, batch3, etc.
 
-## 3.2- Prepare HoloFlow PPR files
+## 3.4- Prepare HoloFlow PPR files
 
 To run HoloFlow PPR you will need to prepare two or three files.
 
@@ -39,16 +47,16 @@ If you need to overwrite the default configuration options, for example because 
 
 We advice to store **PRG.txt** and **PPR.yaml** files in the input folder, and the **PRG.sh** file in the jobs folder.
 
-### 3.2.1- Prepare PPR input file (input/PPR_${batch}.txt)
+### 3.4.1- Prepare PPR input file (input/PPR_${batch}.txt)
 
 
-### 3.2.2- Prepare PPR config file (input/PPR_${batch}.yaml)
+### 3.4.2- Prepare PPR config file (input/PPR_${batch}.yaml)
 
 
 ### 3.2.3- Prepare PPR job file (jobs/PPR_${batch}.sh)
 
 
-## 3.3- Launch PPR job
+## 3.5- Launch PPR job
 
 Whenever you run HoloFlow it is important to unload modules to avoid conflicts with the modules that HoloFlow will automatically load. Find further explanations about it in the document [Reference genome(s) preparation workflow](https://github.com/anttonalberdi/holoflow/wiki/2-Prepare-genomes-workflow).
 
@@ -59,7 +67,7 @@ module load tools anaconda3/4.4.0
 qsub -V -A ku-cbd -W group_list=ku-cbd -v "workdir=${workdir},holodir=${holodir},batch=${batch}" -d `pwd` -e ${workdir}/jobs/PPR_${batch}.err -o ${workdir}/jobs/PPR_${batch}.out -l nodes=1:ppn=40,mem=180gb,walltime=1:00:00:00 -N PPR_${batch} ${workdir}/jobs/PPR_${batch}.sh
 `````
 
-## 3.4- Check results and remove intermediate files
+## 3.6- Check results and remove intermediate files
 
 The PPR workflow will create the following directories:
 
