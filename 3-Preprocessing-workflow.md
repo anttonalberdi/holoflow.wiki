@@ -63,7 +63,7 @@ If the directory **PPR_03-MappedToReference** contains all expected files with r
 
 ````
 rm rawdata/*
-rm PPR_00-InputData/${ind}*
-rm PPR_01-QualityFiltered/${ind}*
-rm PPR_02-DuplicatesRemoved/${ind}*
+rm PPR_00-InputData/${batch}*
+rm PPR_01-QualityFiltered/${batch}*
+rm PPR_02-DuplicatesRemoved/${batch}*
 ````
