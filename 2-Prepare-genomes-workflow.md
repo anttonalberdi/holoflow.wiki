@@ -24,6 +24,8 @@ To run Holoflow PRG you will need to prepare two files.
 - PRG.txt contains the information about the genomes you want to prepare.
 - PRG.sh is the shell script you will use to launch HoloFlow PRG.
 
+We advice to store PRG.txt file in the **input** folder, and the PRG.sh file in the **jobs** folder.
+
 ### 2.2.1- Prepare PRG input file (input/PRG.txt)
 
 The PRG input file defines the names of the reference genomes, their location and their destination file in three different columns separated by spaces. One single PRG job can create multiple sets of reference genomes. Not that columns must be space-separated.
