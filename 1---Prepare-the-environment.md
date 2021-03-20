@@ -3,17 +3,19 @@ The first step is to prepare the C2 environment to smoothly run your data throug
 In C2, you need to work in your project-user directory, rather than in your home directory. The path to your user directory is:
 **/home/projects/[group-name]/people/[user-name]**
 
-## 1.1- Install of update HoloFlow
+## 1.1- Install or update HoloFlow
 
-Go to the directory where the holoflow folder is located. e.g.:
+HoloFlow does not require an installation, it is enough to clone it from Github. The HoloFlow folder containing all scripts can be stored in any location. In this tutorial we will place it in our project-user directory.
+
+Go to the directory where you want to place holoflow. e.g.:
 
 `cd /home/projects/ku-cbd/people/antalb`
 
-Remove standing folder if exists
+If the folder exists, remove before cloning the latest version from Github.
 
 `rm -rf holoflow`
 
-Clone the latest version from the github repository
+Clone the latest version from the Github repository. It is important to clone it from the nurher branch, which contains the most updated version of HoloFlow.
 
 `git clone -b nurher --single-branch https://github.com/anttonalberdi/holoflow.git`
 
