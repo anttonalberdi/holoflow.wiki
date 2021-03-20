@@ -50,6 +50,15 @@ We advice to store **PRG.txt** and **PPR.yaml** files in the input folder, and t
 
 ## 3.3- Launch PPR job
 
+Whenever you run HoloFlow it is important to unload modules to avoid conflicts with the modules that HoloFlow will automatically load. Find further explanations about it in the document [Reference genome(s) preparation workflow](https://github.com/anttonalberdi/holoflow/wiki/2-Prepare-genomes-workflow).
+
+Usually this job will take a few hours, so a walltime of 1 day (walltime=1:00:00:00) will suffice. 
+
+`````
+module load tools anaconda3/4.4.0
+qsub -V -A ku-cbd -W group_list=ku-cbd -v "workdir=${workdir},holodir=${holodir}" -d `pwd` -e ${workdir}/jobs/PRG.err -o ${workdir}/jobs/PRG.out -l nodes=1:ppn=40,mem=180gb,walltime=1:00:00:00 -N PRG ${workdir}/jobs/PRG.sh
+`````
+
 ## 3.4- Check results and remove intermediate files
 
 The PPR workflow will create the following directories:
