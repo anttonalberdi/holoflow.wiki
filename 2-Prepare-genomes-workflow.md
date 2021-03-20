@@ -1,8 +1,8 @@
-The first step is to prepare the reference genomes for pre-processing of the data using the HoloFlow preparegenomes (PRG) workflow. This workflow merges and indexes the reference genomes to be used in HoloFlow. In this examples we will combine the human and chicken genomes for splitting the raw reads between human, chicken and the metagenomic fraction.
+An essential step before running the pre-processing workflow is to prepare the reference genomes we will use for mapping the metagenomic reads agains the host(s) using the HoloFlow preparegenomes (PRG) workflow. This workflow merges and indexes the reference genomes to be used in HoloFlow. In this examples we will combine the human and chicken genomes for splitting the raw reads between human, chicken and the metagenomic fraction.
 
 ## 2.1- Download reference genomes
 
-You can find reference genomes in https://www.ncbi.nlm.nih.gov/genome
+You can find many reference genomes in [https://www.ncbi.nlm.nih.gov/genome](https://www.ncbi.nlm.nih.gov/genome).
 
 Before downloading any genome go to the genomes directory
 
@@ -17,7 +17,14 @@ wget https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/000/002/315/GCF_000002315.6_GR
 wget https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/000/001/405/GCF_000001405.39_GRCh38.p13/GCF_000001405.39_GRCh38.p13_genomic.fna.gz
 ````
 
-## 2.2- Prepare PRG input file (input/PRG.txt)
+## 2.2- Prepare PRG files
+
+To run Holoflow PRG you will need to prepare two files.
+
+- PRG.txt contains the information about the genomes you want to prepare.
+- PRG.sh is the shell script you will use to launch HoloFlow PRG.
+
+### 2.2.1- Prepare PRG input file (input/PRG.txt)
 
 The PRG input file defines the names of the reference genomes, their location and their destination file in three different columns separated by spaces. One single PRG job can create multiple sets of reference genomes. Not that columns must be space-separated.
 
@@ -40,7 +47,7 @@ Check the input file has been properly saved and review its contents.
 
 `cat ${workdir}/input/PRG.txt`
 
-## 2.3- Prepare PRG job file (jobs/PRG.txt)
+### 2.2.2- Prepare PRG job file (jobs/PRG.txt)
 
 The document can be created and edited again with the text editor nano.
 
@@ -54,7 +61,7 @@ Check the job file has been properly saved and review its contents
 
 `cat ${workdir}/jobs/PRG.sh`
 
-## 2.4- Launch the PRG job using qsub
+## 2.3- Launch the PRG job using qsub
 
 Genome merging and indexing will take a few hours to be completed. Genomes will be stored in the folder PRG inside your working directory. Error and output contents will be redirected to ${workdir}/jobs/PRG.err and ${workdir}/jobs/PRG.out files. You should not start the preprocessing workflow before finishing the PRG workflow! Note you need to load anaconda before submitting the job.
 
@@ -65,7 +72,7 @@ qsub -V -A ku-cbd -W group_list=ku-cbd -v "workdir=${workdir},holodir=${holodir}
 
 To check the job status use `qstat`. If the job is running, column S will show "R". When the job is completed, column S will show "C".
 
-## 2.5- Check reference genomes and remove original files
+## 2.4- Check reference genomes and remove original files
 
 Check the contents of the directory PRG to verify the reference genomes are ready.
 
