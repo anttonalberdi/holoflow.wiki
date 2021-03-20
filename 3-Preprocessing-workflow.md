@@ -35,17 +35,17 @@ To run HoloFlow PPR you will need to prepare two or three files.
 
 If you need to overwrite the default configuration options, for example because you need to remove BGI adaptors rather than Illumina adaptors, you will also need to edit a config file.
 
-- **PPR.yaml** contains detailed settings of the PPR worlkflow.
+- **PPR.yaml** contains detailed settings of the PPR workflow.
 
 We advice to store **PRG.txt** and **PPR.yaml** files in the input folder, and the **PRG.sh** file in the jobs folder.
 
-### 3.2.1- Prepare PPR input file (input/PPR.txt)
+### 3.2.1- Prepare PPR input file (input/PPR_${batch}.txt)
 
 
-### 3.2.2- Prepare PPR config file (input/PPR.yaml)
+### 3.2.2- Prepare PPR config file (input/PPR_${batch}.yaml)
 
 
-### 3.2.3- Prepare PPR job file (jobs/PPR.sh)
+### 3.2.3- Prepare PPR job file (jobs/PPR_${batch}.sh)
 
 
 ## 3.3- Launch PPR job
