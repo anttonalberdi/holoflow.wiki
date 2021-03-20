@@ -73,7 +73,7 @@ Ideally, this should prompt:
 
 `No Modulefiles Currently Loaded.`
 
-If that is not the case, use **module unload XXX/X.X.X to unload the modules**. E.g.:
+If that is not the case, use **module unload XXX/X.X.X** to unload the modules. E.g.:
 
 `module unload samtools/1.9.0`
 
