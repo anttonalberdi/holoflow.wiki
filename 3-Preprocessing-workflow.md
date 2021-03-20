@@ -5,7 +5,27 @@ Once reference genomes have been prepared with [preparegenomes](https://github.c
 4. Map the reads to the reference genome(s)
 5. Split reads between genomic and metagenomic fraction. 
 
-## 3.1- Prepare the enviornment
+## 3.1- Prepare the environment
+
+If you haven't done this previously, it is essential to declare the relevant variables before proceeding with the rest of steps.
+
+````
+#Declare paths
+workdir=/home/projects/ku-cbd/people/antalb/holoproject
+holodir=/home/projects/ku-cbd/people/antalb/holoflow
+
+#Go to project directory
+cd ${workdir}
+
+````
+
+## 3.1.1- Prepare batches
+
+If the data to be processed exceeds 100GB approx (e.g. one BGI lane, 1/10 of a Illumina Novaseq S4), it is desirable to run the HoloFlow PPR workflow in multiple batches to avoid memory issues. The thin nodes of C2 have a maximum memory capacity of 190GB. The qsub job submission scripts in this tutorial request 180GB of memory. Any job that requires more than that amount of memory will be automatically killed. To prepare the batches we can declare a new variable called **batch**.
+
+`batch=batch1` 
+
+Then, for each of the batches, you can declare a different name, e.g. batch2, batch3, etc.
 
 ## 3.2- Prepare HoloFlow PPR files
 
