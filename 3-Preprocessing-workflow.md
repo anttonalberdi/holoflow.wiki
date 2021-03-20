@@ -56,7 +56,7 @@ Usually this job will take a few hours, so a walltime of 1 day (walltime=1:00:00
 
 `````
 module load tools anaconda3/4.4.0
-qsub -V -A ku-cbd -W group_list=ku-cbd -v "workdir=${workdir},holodir=${holodir}" -d `pwd` -e ${workdir}/jobs/PRG.err -o ${workdir}/jobs/PRG.out -l nodes=1:ppn=40,mem=180gb,walltime=1:00:00:00 -N PRG ${workdir}/jobs/PRG.sh
+qsub -V -A ku-cbd -W group_list=ku-cbd -v "workdir=${workdir},holodir=${holodir},batch=${batch}" -d `pwd` -e ${workdir}/jobs/PPR_${batch}.err -o ${workdir}/jobs/PPR_${batch}.out -l nodes=1:ppn=40,mem=180gb,walltime=1:00:00:00 -N PPR_${batch} ${workdir}/jobs/PPR_${batch}.sh
 `````
 
 ## 3.4- Check results and remove intermediate files
