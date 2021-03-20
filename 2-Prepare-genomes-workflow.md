@@ -17,7 +17,7 @@ wget https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/000/002/315/GCF_000002315.6_GR
 wget https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/000/001/405/GCF_000001405.39_GRCh38.p13/GCF_000001405.39_GRCh38.p13_genomic.fna.gz
 ````
 
-## 2.2- Prepare PRG files
+## 2.2- Prepare HoloFlow PRG files
 
 To run Holoflow PRG you will need to prepare two files.
 
@@ -63,7 +63,7 @@ Check the job file has been properly saved and review its contents
 
 `cat ${workdir}/jobs/PRG.sh`
 
-## 2.3- Launch the PRG job using qsub
+## 2.3- Launch the HoloFlow PRG job using qsub
 
 Whenever you run HoloFlow it is important to unload modules to avoid conflicts with the modules that HoloFlow will automatically load. To check whether you have any module loaded use the following command:
 
