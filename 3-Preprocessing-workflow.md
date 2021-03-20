@@ -16,7 +16,6 @@ holodir=/home/projects/ku-cbd/people/antalb/holoflow
 
 #Go to project directory
 cd ${workdir}
-
 ````
 
 ## 3.1.1- Prepare batches
