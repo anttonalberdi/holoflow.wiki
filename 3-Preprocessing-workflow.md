@@ -76,6 +76,17 @@ Always check input file has been properly saved and review its contents.
 
 ### 3.2.3- Prepare PPR job file (jobs/PPR_${batch}.sh)
 
+The document can be created and edited again with the text editor nano.
+
+`nano ${workdir}/jobs/PPR_${batch}.sh`
+
+Prepare the contents in a simple text editor (Atom, Brackets, Textedit...) and paste it in the console.
+
+`python ${holodir}/preprocessing.py -f ${workdir}/input/PPR_${batch}.txt -g ${workdir}/GgalHsap.tar.gz -d ${workdir} -t 40`
+
+Check the job file has been properly saved and review its contents
+
+`cat ${workdir}/jobs/PRG.sh`
 
 ## 3.5- Launch PPR job
 
