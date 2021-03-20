@@ -84,4 +84,13 @@ module load tools anaconda3/4.4.0
 qsub -V -A ku-cbd -W group_list=ku-cbd -v "workdir=${workdir},holodir=${holodir}" -d `pwd` -e ${workdir}/jobs/PRG.err -o ${workdir}/jobs/PRG.out -l nodes=1:ppn=40,mem=180gb,walltime=2:00:00:00 -N PRG ${workdir}/jobs/PRG.sh
 `````
 
-To check the job status use `qstat`. If the job is running, column S will show "R". When the job is completed, column S will show "C". Genome merging and indexing will take a few hours to be completed. Genomes will be compressed in a tarball (genomename.tar.gz) in your project directory. Error and output contents will be redirected to ${workdir}/jobs/PRG.err and ${workdir}/jobs/PRG.out files. You should not start the preprocessing workflow before finishing the PRG workflow! 
+To check the job status use `qstat`. If the job is running, column S will show "R". When the job is completed, column S will show "C". Genome merging and indexing will take a few hours to be completed. Genomes will be compressed in a tarball (genomename.tar.gz) in your project directory. Error and output contents will be redirected to ${workdir}/jobs/PRG.err and ${workdir}/jobs/PRG.out files. You should not start the preprocessing workflow before finishing the PRG workflow!
+
+## 2.4- Check results and remove intermediate files
+
+The PPR workflow will create the following directories:
+
+- **PPR_00-InputData:** contains re-formatted input files, with simplified headers to avoid issues in downstream steps.
+- **PPR_01-QualityFiltered:** contains quality-filtered files.
+- **PPR_02-DuplicatesRemoved:** contains files with exact duplicates removed.
+- **PPR_03-MappedToReference:** contains *bam* files containing the reads mapped to the reference genome(s), **fastq** files containing the metagenomic fraction and **stats** files containing the read filtering statistics. **THESE ARE THE FILES YOU WILL NEED FOR DOWNSTREAM ANALYSES**.
