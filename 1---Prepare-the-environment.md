@@ -1,4 +1,7 @@
-The first step is to prepare the C2 environment to smoothly run your samples through HoloFlow.
+The first step is to prepare the C2 environment to smoothly run your data through HoloFlow.
+
+In C2, you need to work in your project-user directory, rather than in your home directory. The path to your user directory is:
+**/home/projects/[group-name]/people/[user-name]**
 
 ## 1.1- Install of update HoloFlow
 
