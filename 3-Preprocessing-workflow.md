@@ -48,7 +48,28 @@ If you need to overwrite the default configuration options, for example because 
 We advice to store **PRG.txt** and **PPR.yaml** files in the input folder, and the **PRG.sh** file in the jobs folder.
 
 ### 3.4.1- Prepare PPR input file (input/PPR_${batch}.txt)
+The file **PPR_${batch}.txt** must contain three space-separated columns with the following information:
 
+- **Column 1**: name of the sample. It must be unique.
+- **Column 2**: absolute path to the forward read.
+- **Column 3**: absolute path to the reverse read.
+
+The document can be created and edited with the text editor nano.
+
+`nano ${workdir}/input/PPR_${batch}.txt`
+
+And it should look like this:
+
+````
+C05M5OP /home/projects/ku-cbd/people/antalb/holoproject/rawdata/BHAH03_EKDL210001545-1a-AK6539-AK6724_HY3FCDSXY_L1_1.fq.gz /home/projects/ku-cbd/people/antalb/holoproject/rawdata/BHAH03_EKDL210001545-1a-AK6539-AK6724_HY3FCDSXY_L1_2.fq.gz
+C05M5HT /home/projects/ku-cbd/people/antalb/holoproject/rawdata/BHAB42_EKDL210001545-1a-AK5845-AK6676_HY3FCDSXY_L1_1.fq.gz /home/projects/ku-cbd/people/antalb/holoproject/rawdata/BHAB42_EKDL210001545-1a-AK5845-AK6676_HY3FCDSXY_L1_2.fq.gz
+C05M5HR /home/projects/ku-cbd/people/antalb/holoproject/rawdata/BHAC12_EKDL210001545-1a-AK6526-AK2651_HY3FCDSXY_L1_1.fq.gz /home/projects/ku-cbd/people/antalb/holoproject/rawdata/BHAC12_EKDL210001545-1a-AK6526-AK2651_HY3FCDSXY_L1_2.fq.gz
+````
+If using `nano`, type "Ctrl+X", then "Y" and finally "enter" to save the file.
+
+Always check input file has been properly saved and review its contents.
+
+`cat ${workdir}/input/PPR_${batch}.txt`
 
 ### 3.4.2- Prepare PPR config file (input/PPR_${batch}.yaml)
 
