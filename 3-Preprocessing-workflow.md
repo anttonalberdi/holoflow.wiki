@@ -31,14 +31,14 @@ Then, for each of the batches, you can declare a different name, e.g. batch2, ba
 
 To run HoloFlow PPR you will need to prepare two or three files.
 
-- PPR.txt contains the information about the sample names and data files you want to process.
-- PPR.sh is the shell script you will use to launch HoloFlow PPR.
+- **PPR.txt** contains the information about the sample names and data files you want to process.
+- **PPR.sh** is the shell script you will use to launch HoloFlow PPR.
 
 If you need to overwrite the default configuration options, for example because you need to remove BGI adaptors rather than Illumina adaptors, you will also need to edit a config file.
 
-- PPR.yaml contains detailed settings of the PPR worlkflow.
+- **PPR.yaml** contains detailed settings of the PPR worlkflow.
 
-We advice to store PRG.txt and PPR.yaml files in the input folder, and the PRG.sh file in the jobs folder.
+We advice to store **PRG.txt** and **PPR.yaml** files in the input folder, and the **PRG.sh** file in the jobs folder.
 
 ### 3.2.1- Prepare PPR input file (input/PPR.txt)
 
