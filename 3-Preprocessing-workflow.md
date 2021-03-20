@@ -82,7 +82,9 @@ The document can be created and edited again with the text editor nano.
 
 Prepare the contents in a simple text editor (Atom, Brackets, Textedit...) and paste it in the console.
 
-`python ${holodir}/preprocessing.py -f ${workdir}/input/PPR_${batch}.txt -g ${workdir}/GgalHsap.tar.gz -d ${workdir} -t 40`
+````
+python ${holodir}/preprocessing.py -f ${workdir}/input/PPR_${batch}.txt -g ${workdir}/GgalHsap.tar.gz -d ${workdir} -t 40
+````
 
 Check the job file has been properly saved and review its contents
 
