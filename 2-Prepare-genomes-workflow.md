@@ -32,16 +32,16 @@ The PRG input file defines the names of the reference genomes, their location an
 
 - **Column 1**: name of the genome (this can be customised but should be different for each genome). This is the information that will be then used by the genomic workflow to split the reads mapped to different genomes.
 - **Column 2**: absolute path to the genome file.
-- **Column 3**: final destination file name of combined genomes. It is possible to create two sets of reference genomes at the same time by using different names in column 3.
+- **Column 3**: final destination file name of combined genomes. It is possible to create two sets of reference genomes at the same time by using different names in column 3. This name **cannot** be the same as any name declared in column 1.
 
 The document can be created and edited with the text editor nano.
 
 `nano ${workdir}/input/PRG.txt`
 
-Prepare the contents in a simple text editor (Atom, Brackets, Textedit...) and paste it in the console. e.g.:
+Prepare the contents in a simple text editor (Atom, Brackets, Textedit...) and paste it in the console. Do not directly copy from enriched text editors such as Word, Google Docs or Excel, as these can drag hidden format information that can interfere with the scripts. The document should look like this:
 ````
-GRCg6a /home/projects/ku-cbd/people/antalb/lara_rjf/genomes/GCF_000002315.6_GRCg6a_genomic.fna.gz GgalHsap
-GRCh38 /home/projects/ku-cbd/people/antalb/lara_rjf/genomes/GCF_000001405.39_GRCh38.p13_genomic.fna.gz GgalHsap
+GRCg6a /home/projects/ku-cbd/people/antalb/holoproject/genomes/GCF_000002315.6_GRCg6a_genomic.fna.gz GgalHsap
+GRCh38 /home/projects/ku-cbd/people/antalb/holoproject/genomes/GCF_000001405.39_GRCh38.p13_genomic.fna.gz GgalHsap
 ````
 Type "Ctrl+X", then "Y" and finally "enter" to save the file.
 
