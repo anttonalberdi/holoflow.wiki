@@ -65,21 +65,23 @@ Check the job file has been properly saved and review its contents
 
 ## 2.3- Launch the PRG job using qsub
 
-Genome merging and indexing will take a few hours to be completed. Genomes will be stored in the folder PRG inside your working directory. Error and output contents will be redirected to ${workdir}/jobs/PRG.err and ${workdir}/jobs/PRG.out files. You should not start the preprocessing workflow before finishing the PRG workflow! Note you need to load anaconda before submitting the job.
+Whenever you run HoloFlow it is important to unload modules to avoid conflicts with the modules that HoloFlow will automatically load. To check whether you have any module loaded use the following command:
+
+`module list`
+
+Ideally, this should prompt:
+
+`No Modulefiles Currently Loaded.`
+
+If that is not the case, use **module unload XXX/X.X.X to unload the modules**. E.g.:
+
+`module unload samtools/1.9.0`
+
+Repeat that operation until all modules but anaconda3/4.4.0 have been unloaded. If anaconda3 is not loaded, load it before launching the job using qsub. Usually this job will take a few hours, so a walltime of 1 day (walltime=1:00:00:00) will suffice. If you are processing multiple big genomes at once, consider extending the walltime to 2-3 days (e.g. walltime=3:00:00:00).
 
 `````
 module load tools anaconda3/4.4.0
 qsub -V -A ku-cbd -W group_list=ku-cbd -v "workdir=${workdir},holodir=${holodir}" -d `pwd` -e ${workdir}/jobs/PRG.err -o ${workdir}/jobs/PRG.out -l nodes=1:ppn=40,mem=180gb,walltime=2:00:00:00 -N PRG ${workdir}/jobs/PRG.sh
 `````
 
-To check the job status use `qstat`. If the job is running, column S will show "R". When the job is completed, column S will show "C".
-
-## 2.4- Check reference genomes and remove original files
-
-Check the contents of the directory PRG to verify the reference genomes are ready.
-
-`ls -lah ${workdir}/PRG`
-
-Once validated reference genomes are ready, remove the original genome files.
-
-`rm -rf ${workdir}/genomes`
+To check the job status use `qstat`. If the job is running, column S will show "R". When the job is completed, column S will show "C". Genome merging and indexing will take a few hours to be completed. Genomes will be compressed in a tarball (genomename.tar.gz) in your project directory. Error and output contents will be redirected to ${workdir}/jobs/PRG.err and ${workdir}/jobs/PRG.out files. You should not start the preprocessing workflow before finishing the PRG workflow! 
