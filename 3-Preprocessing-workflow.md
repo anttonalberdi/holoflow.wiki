@@ -50,4 +50,20 @@ We advice to store **PRG.txt** and **PPR.yaml** files in the input folder, and t
 
 ## 3.3- Launch PPR job
 
-## 3.4- Launch DAS job (workaround until DASTool works again)
+## 3.4- Check results and remove intermediate files
+
+The PPR workflow will create the following directories:
+
+- **PPR_00-InputData:** contains re-formatted input files, with simplified headers to avoid issues in downstream steps.
+- **PPR_01-QualityFiltered:** contains quality-filtered files.
+- **PPR_02-DuplicatesRemoved:** contains files with exact duplicates removed.
+- **PPR_03-MappedToReference:** contains *ref.bam* files containing the reads mapped to the reference genome(s), **.fastq** files containing the metagenomic fraction and **.stats** files containing the read filtering statistics. **THESE ARE THE FILES YOU WILL NEED FOR DOWNSTREAM ANALYSES**.
+
+If the directory **PPR_03-MappedToReference** contains all expected files with reasonable sizes, and the HoloFlow PRG logfile does not print any error, then you can remove the intermediate files from the rest of the folders.
+
+````
+rm rawdata/*
+rm PPR_00-InputData/${ind}*
+rm PPR_01-QualityFiltered/${ind}*
+rm PPR_02-DuplicatesRemoved/${ind}*
+````
